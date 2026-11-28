@@ -137,7 +137,7 @@ if "%TARGET_ARCH%" neq "%HOST_ARCH%" (
     -B llvm-project-%LLVM_VERSION%.build-native ^
     -D CMAKE_INSTALL_PREFIX="%CD%\llvm-%LLVM_VERSION%-native" ^
     -D CMAKE_BUILD_TYPE="Release" ^
-    -D CMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded ^
+    -D CMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL ^
     -D BUILD_SHARED_LIBS=OFF ^
     -D LLVM_TARGETS_TO_BUILD=%LLVM_TARGETS_TO_BUILD% ^
     -D LLVM_ENABLE_BACKTRACES=OFF ^
@@ -186,7 +186,7 @@ cmake.exe ^
   %LLVM_CMAKE_FLAGS% ^
   -D CMAKE_INSTALL_PREFIX="%CD%\llvm-%LLVM_VERSION%-%MESA_ARCH%" ^
   -D CMAKE_BUILD_TYPE="Release" ^
-  -D CMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded ^
+  -D CMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL ^
   -D BUILD_SHARED_LIBS=OFF ^
   -D LLVM_HOST_TRIPLE=%TARGET_ARCH_NAME%-pc-windows-msvc ^
   -D LLVM_TARGETS_TO_BUILD=%LLVM_TARGETS_TO_BUILD% ^
@@ -250,7 +250,7 @@ meson.exe setup ^
   --default-library=static ^
   -Dbuildtype=release ^
   -Db_ndebug=true ^
-  -Db_vscrt=mt ^
+  -Db_vscrt=md ^
   -Dc_args="-wd4189 -wd4319" ^
   -Dllvm=enabled ^
   -Dplatforms=windows ^
@@ -274,7 +274,7 @@ meson.exe setup ^
   --default-library=static ^
   -Dbuildtype=release ^
   -Db_ndebug=true ^
-  -Db_vscrt=mt ^
+  -Db_vscrt=md ^
   -Dc_args="-wd4189 -wd4319" ^
   -Dllvm=disabled ^
   -Dplatforms=windows ^
@@ -302,7 +302,7 @@ meson.exe setup ^
   --default-library=static ^
   -Dbuildtype=release ^
   -Db_ndebug=true ^
-  -Db_vscrt=mt ^
+  -Db_vscrt=md ^
   -Dc_args="-wd4189 -wd4319" ^
   -Dllvm=disabled ^
   -Dplatforms=windows ^
