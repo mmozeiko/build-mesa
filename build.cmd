@@ -4,9 +4,9 @@ setlocal enabledelayedexpansion
 set MESA_VERSION=26.3.2
 set MESA_SHA256=a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d
 
-set LLVM_VERSION=23.1.7
-set LLVM_SHA256=dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c
-set LLVM_RELEASE=https://discourse.llvm.org/t/llvm-23-1-7-released/93040
+set LLVM_VERSION=23.1.8
+set LLVM_SHA256=3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433
+set LLVM_RELEASE=https://discourse.llvm.org/t/llvm-23-1-8-released/93199
 
 >nul find "'%LLVM_VERSION%'" meson\meson.llvm.build || (
   echo llvm version in meson.llvm.build does not match expected %LLVM_VERSION% value^^!
